@@ -46,6 +46,18 @@ Dashboard: `https://traefik.${DOMAIN}` — basic-auth gated.
 
 ---
 
+## Reference examples
+
+Pre-labeled deploys of popular apps live in [`examples/`](./examples/). Copy one into your stack as a starting point:
+
+```bash
+cp -r examples/vaultwarden/ docker-compose/vaultwarden/
+```
+
+Catalogue: see [examples/README.md](./examples/README.md).
+
+---
+
 ## Add a new service
 
 ```bash

@@ -1,0 +1,40 @@
+include:
+  - ../../compose-common.yml
+
+# Vaultwarden — self-hosted Bitwarden-compatible password manager.
+# Reference deploy generated via traefik-gen labeling logic.
+# Drop into your stack as `<repo>/docker-compose/vaultwarden/compose.yml`.
+
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: jvaultwarden
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    env_file: .env
+    environment:
+      DOMAIN: https://vault.${DOMAIN}
+      SIGNUPS_ALLOWED: "false"        # set to "true" only for initial owner signup, then flip back
+      ADMIN_TOKEN: ${ADMIN_TOKEN}     # bcrypt hash, see README.md
+      # SMTP_HOST: smtp.example.com
+      # SMTP_FROM: vault@example.com
+      # SMTP_PORT: "587"
+      # SMTP_SECURITY: starttls
+      # SMTP_USERNAME: ${SMTP_USERNAME}
+      # SMTP_PASSWORD: ${SMTP_PASSWORD}
+    volumes:
+      - ./data:/data
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.vaultwarden.entrypoints=http"
+      - "traefik.http.routers.vaultwarden.rule=Host(`vault.${DOMAIN}`)"
+      - "traefik.http.middlewares.vaultwarden-https-redirect.redirectscheme.scheme=https"
+      - "traefik.http.routers.vaultwarden.middlewares=vaultwarden-https-redirect"
+      - "traefik.http.routers.vaultwarden-secure.entrypoints=https"
+      - "traefik.http.routers.vaultwarden-secure.rule=Host(`vault.${DOMAIN}`)"
+      - "traefik.http.routers.vaultwarden-secure.tls=true"
+      - "traefik.http.routers.vaultwarden-secure.tls.certresolver=cloudflare"
+      - "traefik.http.routers.vaultwarden-secure.service=vaultwarden"
+      - "traefik.http.services.vaultwarden.loadbalancer.server.port=80"
+      - "traefik.docker.network=traefik-net"
