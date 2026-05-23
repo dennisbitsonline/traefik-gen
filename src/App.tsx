@@ -14,7 +14,8 @@ function App() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base font-bold text-slate-900 leading-tight">TraefikGen</h1>
-                <span className="text-[10px] font-semibold bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full tracking-wide">v3</span>
+                <span className="text-[10px] font-semibold bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full tracking-wide">v{__APP_VERSION__}</span>
+                <span className="text-[10px] font-semibold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-full tracking-wide">Traefik v3</span>
               </div>
               <p className="text-xs text-slate-400 leading-tight">Docker Compose → Traefik labels in seconds</p>
             </div>
