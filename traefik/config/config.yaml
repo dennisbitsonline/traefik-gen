@@ -1,16 +1,16 @@
 http:
-  middlewares:    
+  middlewares:
     default-security-headers:
       headers:
-        customBrowserXSSValue: 0
-        contentTypeNosniff: true
-        forceSTSHeader: true
-        frameDeny: false
+        customBrowserXSSValue: 0                            # X-XSS-Protection=1; mode=block
+        contentTypeNosniff: true                            # X-Content-Type-Options=nosniff
+        forceSTSHeader: true                                # Add STS header even on HTTP
+        frameDeny: false                                    # X-Frame-Options=deny
         referrerPolicy: "strict-origin-when-cross-origin"
         stsIncludeSubdomains: true
         stsPreload: true
-        stsSeconds: 3153600
-        contentSecurityPolicy: "default-src 'self'"     
+        stsSeconds: 31536000                                # 1 year
+        contentSecurityPolicy: "default-src 'self'"
         customRequestHeaders:
           X-Forwarded-Proto: https
     https-redirectscheme:

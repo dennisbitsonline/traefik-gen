@@ -8,5 +8,8 @@ dist
 .env
 .env.*
 !.env.example
-traefik/cf-token
-traefik/config/acme.json
+**/cf-token
+**/acme.json
+_archive/**/.env
+_archive/**/cf-token
+deploy.log
