@@ -1,8 +1,18 @@
 # TraefikGen 🚀
 
-GitOps-ready scaffold for self-hosted Docker stacks behind Traefik. Mirrors the production layout running on `talz.net`.
+GitOps-ready scaffold for self-hosted Docker stacks behind Traefik v3. Cloudflare DNS-01 wildcard TLS, basic-auth dashboard, JSON access logs, Prometheus metrics, and an opinionated per-service folder layout.
 
 > Layout, naming, and per-service checklist live in **[CONVENTION.md](./CONVENTION.md)**. Read it first.
+
+---
+
+## Prerequisites
+
+- **Docker** + **Docker Compose v2.20+** (`include:` directive). `docker compose version` to check.
+- **A domain** with DNS managed by **Cloudflare**.
+- **Cloudflare API token** with `Zone:DNS:Edit` scope on the target zone.
+- **DNS records** for your services point at the VPS IP. In Cloudflare they must be **DNS only** (gray cloud), NOT proxied — DNS-01 wildcard challenge needs unproxied records.
+- Open ports **80 + 443** on the VPS firewall.
 
 ---
 
@@ -89,3 +99,23 @@ Don't delete — park under `_archive/`. `auto-deploy.sh` skips it. Configs stay
 mv <service>/ _archive/
 docker compose -f _archive/<service>/compose.yml down
 ```
+
+---
+
+## Troubleshooting
+
+| Symptom | Cause / fix |
+|---|---|
+| `network traefik-net not found` | Run `docker network create traefik-net` once. |
+| Certificate stuck on default Traefik self-signed | Check `traefik/config/acme.json` exists with `chmod 600`. Tail `traefik/logs/traefik.log` for DNS-01 errors. Cloudflare record must be **DNS only**, not proxied. |
+| Dashboard returns 404 | Dashboard is at `https://traefik.${DOMAIN}` (not `/dashboard/`). Trailing slash matters: `/dashboard/` works, `/dashboard` 404s. |
+| Dashboard returns 401 over and over | `TRAEFIK_DASHBOARD_CREDENTIALS` `$` chars not doubled. Use `sed -e 's/\$/\$\$/g'` on the htpasswd output. |
+| App accessible on HTTP, not HTTPS | Missing `<svc>-https-redirect` middleware on the HTTP router. Use the `example-app/compose.yml` shape. |
+| `port is already allocated` for :80/:443 | Another reverse proxy or web server is bound. Stop nginx/apache/caddy or move them off 80/443. |
+| ACME rate-limit hit while testing | Switch to staging in `traefik/config/traefik.yaml`: uncomment the `caServer:` line pointing at `acme-staging-v02.api.letsencrypt.org`. |
+
+---
+
+## License
+
+MIT. See [LICENSE](./LICENSE).

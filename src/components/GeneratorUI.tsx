@@ -278,14 +278,14 @@ export default function GeneratorUI() {
             </Field>
           </Tooltip>
 
-          <Tooltip text="Your root domain. The app will live at [App Name].[Domain]. E.g. domain 'talz.net' + app name 'vaultwarden' → https://vaultwarden.talz.net">
+          <Tooltip text="Your root domain. The app will live at [App Name].[Domain]. E.g. domain 'example.com' + app name 'vaultwarden' → https://vaultwarden.example.com">
             <Field icon={<Globe size={12} />} label="Domain" hint="your domain">
               <input
                 type="text"
                 value={domain}
                 onChange={(e) => setDomain(e.target.value)}
                 className={inputCls}
-                placeholder="talz.net"
+                placeholder="example.com"
               />
             </Field>
           </Tooltip>

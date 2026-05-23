@@ -22,6 +22,10 @@ providers:
 certificatesResolvers:
   cloudflare:
     acme:
+      # Production endpoint (default).
+      caServer: https://acme-v02.api.letsencrypt.org/directory
+      # Staging — uncomment while testing to avoid rate limits.
+      # caServer: https://acme-staging-v02.api.letsencrypt.org/directory
       email: YOUR_EMAIL@EXAMPLE.COM
       storage: acme.json
       dnsChallenge:
