@@ -10,6 +10,7 @@ docker-compose/                  # root of the stack
 ├── .env.example                 # checked in
 ├── compose-common.yml           # shared networks/secrets
 ├── README.md
+├── fail2ban/                    # host-side fail2ban + logrotate (optional)
 ├── traefik/                     # reverse proxy first
 │   ├── compose.yml
 │   ├── .env.example

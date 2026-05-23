@@ -62,6 +62,20 @@ DNS: point `<service>.${DOMAIN}` at the VPS via Cloudflare (proxied or DNS-only 
 
 ---
 
+## fail2ban (optional but recommended)
+
+Out-of-the-box jails for HTTP basic-auth abuse + admin-probe scanning, reading Traefik's JSON access log via nftables ban backend.
+
+```bash
+sudo apt install -y fail2ban
+cd fail2ban && ./install.sh
+sudo fail2ban-client status
+```
+
+Details, tuning, caveats: [fail2ban/README.md](./fail2ban/README.md).
+
+---
+
 ## Auto-deploy (cron GitOps)
 
 ```bash
@@ -88,6 +102,7 @@ DNS: point `<service>.${DOMAIN}` at the VPS via Cloudflare (proxied or DNS-only 
 - All proxied apps go through `default-security-headers@file` (HSTS preload, CSP, X-Content-Type-Options).
 - Dashboard behind basic-auth (`TRAEFIK_DASHBOARD_CREDENTIALS`, bcrypt-hashed with `$` escaped for compose).
 - `*.${DOMAIN}` wildcard cert via DNS-01 — no public TXT records leaked, no per-subdomain renewals.
+- Optional fail2ban jails (`./fail2ban/install.sh`) ban basic-auth brute-forcers + admin-probe scanners via nftables.
 
 ---
 

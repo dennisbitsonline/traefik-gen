@@ -1,0 +1,15 @@
+# Rotate Traefik access + traefik logs daily, 14-day retention.
+# copytruncate: container fd stays open against the inode — no SIGHUP needed.
+# install.sh templates {{TRAEFIK_LOGS_DIR}} and {{LOG_USER}}/{{LOG_GROUP}}.
+
+{{TRAEFIK_LOGS_DIR}}/*.log {
+    daily
+    rotate 14
+    missingok
+    notifempty
+    compress
+    delaycompress
+    copytruncate
+    create 0664 {{LOG_USER}} {{LOG_GROUP}}
+    su {{LOG_USER}} {{LOG_GROUP}}
+}
