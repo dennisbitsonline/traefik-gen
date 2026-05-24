@@ -41,6 +41,11 @@ metrics:
 accessLog:
   filePath: "/log/access.log"
   format: json
+  fields:
+    defaultMode: keep
+    names:
+      StartUTC: drop          # redundant with `time` field; drops one timestamp per line
+
 log:
   filePath: "/log/traefik.log"
   format: json
