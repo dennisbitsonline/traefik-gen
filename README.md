@@ -18,10 +18,12 @@ GitOps-ready scaffold for self-hosted Docker stacks behind Traefik v3. Cloudflar
 
 ## Quick start (server / VPS)
 
+Pick any path for your stack root — `~/stack`, `~/apps/homelab`, `/srv/docker`, etc. The repo is the stack.
+
 ```bash
-# 1. clone
-git clone <your-repo-url> ~/apps/stack
-cd ~/apps/stack
+# 1. clone (use whatever path you want)
+git clone <your-repo-url> ~/stack
+cd ~/stack
 
 # 2. shared external network
 docker network create traefik-net
@@ -37,21 +39,25 @@ touch config/acme.json && chmod 600 config/acme.json
 # edit config/traefik.yaml: set ACME email
 docker compose up -d
 
-# 5. any other app (folder per service)
+# 5. any other app — sibling folder of traefik/
 cd ../example-app
 docker compose up -d
 ```
 
 Dashboard: `https://traefik.${DOMAIN}` — basic-auth gated.
 
+> **Note**: every service is a **sibling folder** of `traefik/` at the stack root. Not nested under `docker-compose/`. If your existing repo nests stacks (e.g. `<repo>/docker-compose/<svc>/`), adjust paths accordingly — convention is layout-agnostic.
+
 ---
 
 ## Reference examples
 
-Pre-labeled deploys of popular apps live in [`examples/`](./examples/). Copy one into your stack as a starting point:
+Pre-labeled deploys of popular apps live in [`examples/`](./examples/). Copy one as a sibling of `traefik/`:
 
 ```bash
-cp -r examples/vaultwarden/ docker-compose/vaultwarden/
+cp -r examples/vaultwarden/ ../vaultwarden/   # if you're inside the cloned repo
+# or, from stack root:
+cp -r examples/vaultwarden/ vaultwarden/
 ```
 
 Catalogue: see [examples/README.md](./examples/README.md).

@@ -4,6 +4,11 @@ Self-hosted Bitwarden-compatible password manager. Single Rust binary, SQLite by
 
 ## Deploy
 
+> **Adjust `include:` path after copy.**
+> The example lives at `examples/vaultwarden/compose.yml` so it uses `include: ../../compose-common.yml`.
+> Once you copy to your stack root (sibling of `traefik/`), change to `../compose-common.yml`.
+> If you nest under `docker-compose/<svc>/`, also `../compose-common.yml`.
+
 1. **DNS**: add A record `vault.<your-domain>` → VPS IP, **DNS only** (gray cloud) — wildcard cert via DNS-01 already covers it if you used `traefik-gen`.
 2. **Admin token**: generate the Argon2 hash:
    ```bash
