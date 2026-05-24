@@ -4,23 +4,20 @@ Self-hosted Bitwarden-compatible password manager. Single Rust binary, SQLite by
 
 ## Deploy
 
-> **Adjust `include:` path after copy.**
-> The example lives at `examples/vaultwarden/compose.yml` so it uses `include: ../../compose-common.yml`.
-> Once you copy to your stack root (sibling of `traefik/`), change to `../compose-common.yml`.
-> If you nest under `docker-compose/<svc>/`, also `../compose-common.yml`.
-
-1. **DNS**: add A record `vault.<your-domain>` → VPS IP, **DNS only** (gray cloud) — wildcard cert via DNS-01 already covers it if you used `traefik-gen`.
-2. **Admin token**: generate the Argon2 hash:
+1. **Copy** to your stack: `cp -r examples/vaultwarden/ docker-compose/vaultwarden/`. The `include: ../compose-common.yml` path inside resolves correctly once placed under `docker-compose/`.
+2. **DNS**: add A record `vault.<your-domain>` → VPS IP, **DNS only** (gray cloud) — wildcard cert via DNS-01 already covers it if you used `traefik-gen`.
+3. **Admin token**: generate the Argon2 hash:
    ```bash
    docker run --rm vaultwarden/server /vaultwarden hash
    ```
    Paste the **full hash** (starts with `$argon2id$...`) into `.env` as `ADMIN_TOKEN`. Escape every `$` as `$$` so docker-compose doesn't interpolate.
-3. **Env**: `cp .env.example .env`, fill `DOMAIN` + `ADMIN_TOKEN`.
-4. **Run**:
+4. **Env**: `cp .env.example .env`, fill `DOMAIN` + `ADMIN_TOKEN`.
+5. **Run**:
    ```bash
+   cd docker-compose/vaultwarden
    docker compose up -d
    ```
-5. **First user**: visit `https://vault.<your-domain>`, click **Create Account**. After your account exists, flip `SIGNUPS_ALLOWED: "false"` (already default here) and `docker compose up -d` to reload.
+6. **First user**: visit `https://vault.<your-domain>`, click **Create Account**. After your account exists, flip `SIGNUPS_ALLOWED: "false"` (already default here) and `docker compose up -d` to reload.
 
 ## Verify
 

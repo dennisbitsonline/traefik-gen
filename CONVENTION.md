@@ -56,7 +56,7 @@ docker-compose/                  # root of the stack
   - `traefik.enable=true`
   - HTTP router redirects to HTTPS via `<svc>-https-redirect` middleware
   - HTTPS router has `tls.certresolver=cloudflare`
-  - HTTPS router applies `default-security-headers@file`
+  - (optional) `default-security-headers@file` on the secure router — only for static/server-rendered apps. SPAs (Angular/React/Vue using inline scripts/eval or external fonts) will render broken with this CSP.
   - Explicit `traefik.http.services.<svc>.loadbalancer.server.port=<N>`
   - `traefik.docker.network=<network-name>`
 - [ ] Secrets via `env_file: .env` or Docker secrets — never inline

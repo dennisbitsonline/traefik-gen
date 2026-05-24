@@ -27,8 +27,9 @@ fi
 echo "$(date -Is) changes detected, pulling..."
 git pull --ff-only origin "$BRANCH" || exit 1
 
-# Reconcile every active service (skip _archive/, node_modules/)
-find . -maxdepth 3 -name "compose.yml" -not -path "*/_archive/*" -not -path "*/node_modules/*" | while read -r file; do
+# Reconcile every active service under docker-compose/ (skip _archive/, examples/, node_modules/).
+# examples/ are reference deploys, not live services.
+find ./docker-compose -maxdepth 2 -name "compose.yml" -not -path "*/_archive/*" | while read -r file; do
     app_dir=$(dirname "$file")
     [ "$app_dir" = "." ] && continue
     echo "$(date -Is) reconciling $app_dir"

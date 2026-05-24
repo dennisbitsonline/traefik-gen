@@ -1,5 +1,5 @@
 include:
-  - ../../compose-common.yml
+  - ../compose-common.yml
 
 # Vaultwarden — self-hosted Bitwarden-compatible password manager.
 # Reference deploy generated via traefik-gen labeling logic.

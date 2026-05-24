@@ -2,17 +2,17 @@
 
 Reference deploys of common self-hosted apps. Each is the **output you'd get** by pasting the upstream compose into the [web generator](https://cloudcap10.github.io/traefik-gen/), with Traefik labels already injected per convention.
 
-Drop one into your stack as a sibling of `traefik/`:
+Drop one into `docker-compose/` (sibling of `traefik/`):
 
 ```bash
-# from stack root (where traefik/ lives)
-cp -r examples/<app>/ <app>/
-cd <app>
+# from repo root
+cp -r examples/<app>/ docker-compose/<app>/
+cd docker-compose/<app>
 cp .env.example .env                          # fill secrets
 docker compose up -d
 ```
 
-> Path is layout-agnostic. If your stack nests services under `docker-compose/`, target `docker-compose/<app>/` and update `include:` in `compose.yml` accordingly (`../../compose-common.yml` → `../compose-common.yml`).
+The `include: ../compose-common.yml` path in the example is already correct for `docker-compose/<app>/` — no edit needed.
 
 ## Catalogue
 
